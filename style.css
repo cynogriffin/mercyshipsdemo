@@ -1,0 +1,325 @@
+/*
+Theme Name: Mercy Ships Demo
+Author: Cody Griffin
+Description: A custom theme for the Mercy Ships Demo.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: mercyshipsdemo
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3a8a 0%, #0A2C5C 50%, #1e40af 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 100px 100px, 150px 150px, 200px 200px;
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.header-hero {
+    width: 100%;
+    height: 370px;
+    background-image: url('assets/image002.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.header-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1); /* Slight overlay to ensure button visibility if needed */
+    pointer-events: none;
+    z-index: 1;
+}
+
+.header-content {
+    max-width: 1400px;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 3;
+    padding-bottom: 40px;
+}
+
+.header-section {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.main-content {
+    padding: 40px 10px;
+}
+
+.ship-container {
+    position: relative;
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.ship-image {
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    animation: gentle-rock 6s ease-in-out infinite;
+}
+
+@keyframes gentle-rock {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    25% { transform: rotate(1deg) translateY(-5px); }
+    75% { transform: rotate(-1deg) translateY(5px); }
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #f97316, #F7980F);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px;
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.6);
+}
+
+.content-text {
+    color: white;
+    text-align: center;
+    margin: 30px 0;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 10px;
+}
+
+.content-text p {
+    margin: 8px 0;
+}
+
+.video-section {
+    margin: 40px 0;
+    text-align: center;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.final-cta {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Responsive design */
+@media (min-width: 1200px) {
+    .header-hero {
+        height: 400px;
+        background-position: center;
+    }
+    
+    .header-content {
+        padding-bottom: 25px;
+    }
+}
+
+@media (max-width: 1199px) and (min-width: 992px) {
+    .header-hero {
+        height: 370px;
+        background-position: center;
+    }
+    
+    .header-content {
+        padding-bottom: 30px;
+    }
+}
+
+@media (max-width: 991px) and (min-width: 769px) {
+    .header-hero {
+        height: 350px;
+        background-position: center center;
+    }
+    
+    .header-content {
+        padding: 0 30px;
+        padding-bottom: 45px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-hero {
+        height: 320px;
+        background-position: center center;
+    }
+    
+    .header-content {
+        padding: 0 20px;
+        padding-bottom: 35px;
+    }
+    
+    .main-content {
+        padding: 20px 10px;
+    }
+    
+    .ship-image {
+        max-width: 300px;
+    }
+    
+    .btn-primary {
+        padding: 12px 25px;
+        font-size: 14px;
+        margin: 5px;
+    }
+    
+    .content-text {
+        font-size: 14px;
+        padding: 0 5px;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-hero {
+        height: 280px;
+        background-position: center center;
+    }
+    
+    .header-content {
+        padding: 0 15px;
+        padding-bottom: 30px;
+    }
+    
+    .btn-primary {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* WordPress specific styles */
+.wp-caption {
+    max-width: 100%;
+}
+
+.wp-caption-text {
+    color: white;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Admin bar compatibility */
+body.admin-bar {
+    margin-top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+    body.admin-bar {
+        margin-top: 46px;
+    }
+}
